@@ -32,6 +32,11 @@ export function ShoppingScreen() {
             onChangeText={setDraft}
             placeholder="Add an item"
             placeholderTextColor={theme.textSecondary}
+            accessibilityLabel="Item name"
+            returnKeyType="done"
+            submitBehavior="submit"
+            onSubmitEditing={submit}
+            autoCapitalize="sentences"
             style={[styles.input, { color: theme.text, backgroundColor: theme.backgroundElement }]}
           />
           <Pressable
@@ -51,6 +56,12 @@ export function ShoppingScreen() {
           keyExtractor={(item) => item.id}
           itemLayoutAnimation={LinearTransition}
           contentContainerStyle={styles.listContent}
+          keyboardShouldPersistTaps="handled"
+          ListEmptyComponent={
+            <ThemedText style={styles.empty} themeColor="textSecondary">
+              Your list is empty
+            </ThemedText>
+          }
           renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} onRemove={remove} />}
         />
       </SafeAreaView>
@@ -90,5 +101,9 @@ const styles = StyleSheet.create({
   listContent: {
     gap: Spacing.two,
     paddingBottom: BottomTabInset + Spacing.three,
+  },
+  empty: {
+    textAlign: 'center',
+    paddingTop: Spacing.five,
   },
 });
