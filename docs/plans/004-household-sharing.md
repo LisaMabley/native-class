@@ -86,7 +86,8 @@ UI changes are checked with agent-device on the Android emulator in Expo Go, as 
 - Assumption: one dev deployment is fine for the family for now. Nothing in this plan deploys to Convex production.
 - Open: a household whose only device loses its key (a reinstall, or cleared data) stays in Convex, because nothing tells Convex that it is unused. Fine for one family. Remove it in the dashboard if needed.
 - Open: offline use.
-- Open: the EAS environments still hold the old `EXPO_PUBLIC_CONVEX_URL` (`cool-wildebeest-247`), set by Expo's Convex integration. Update it before the first EAS build.
+- Fixed on 2026-12-01: `EXPO_PUBLIC_CONVEX_URL` in the development, preview and production EAS environments now points at `diligent-mosquito-141`, in place of the old `cool-wildebeest-247` that Expo's Convex integration had set.
+- Open: all three EAS environments use the Convex dev deployment, as they did before. A production build would share its data with Expo Go, and would get each function change as soon as `npx convex dev` pushes it. Before a production build, decide whether to make a Convex production deployment.
 
 ## Decisions
 
