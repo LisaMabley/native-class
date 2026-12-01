@@ -44,6 +44,7 @@ Docs: https://docs.expo.dev/eas/index.md
 - When a step needs a check on the phone, stop and ask me to do it, and say exactly what to look for. Do not start a simulator or emulator unless I ask.
 - Do not start the dev server (`npx expo start`) unless I ask. I run it myself in my own terminal so I can scan the QR code.
 - Commit after each plan step whose checks pass.
+- Record each decision with real options in `docs/decisions/`, in the format that the app-plan skill uses.
 
 ## Conventions
 
