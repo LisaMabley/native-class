@@ -46,7 +46,7 @@ Scope: one new tab, Ideas, and one API route, `/api/ideas`. No history, no favou
   - Set the `expo-router` plugin `origin` to `https://maybelas.expo.app` in `app.json`.
 
   Evidence: lint and typecheck pass. The screen is checked with agent-device on the Android emulator in Expo Go, and on the phone by the user.
-- [ ] 4. **Deploy.** Run `npx expo export --platform web --api-only`, then `npx eas-cli@latest deploy --prod --environment production`.
+- [x] 4. **Deploy.** Run `npx expo export --platform web --api-only`, then `npx eas-cli@latest deploy --prod --environment production`.
   Evidence: curl against `https://maybelas.expo.app/api/ideas` works for all three topics and rejects a bad topic.
 - [ ] 5. **Done check.** The user runs "Done when" in Expo Go against the dev server, then again with `npx expo start --no-dev --minify`. Then set `Status: done`.
 
