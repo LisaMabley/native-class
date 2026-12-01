@@ -13,7 +13,7 @@ import { useShoppingList } from './use-shopping-list';
 
 export function ShoppingScreen() {
   const theme = useTheme();
-  const { items, add, toggle } = useShoppingList();
+  const { items, add, toggle, remove } = useShoppingList();
   const [draft, setDraft] = useState('');
 
   function submit() {
@@ -51,7 +51,7 @@ export function ShoppingScreen() {
           keyExtractor={(item) => item.id}
           itemLayoutAnimation={LinearTransition}
           contentContainerStyle={styles.listContent}
-          renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} />}
+          renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} onRemove={remove} />}
         />
       </SafeAreaView>
     </ThemedView>

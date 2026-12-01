@@ -29,5 +29,9 @@ export function useShoppingList() {
     update(items.map((item) => (item.id === id ? { ...item, done: !item.done } : item)));
   }
 
-  return { items: sortForDisplay(items), add, toggle };
+  function remove(id: string) {
+    update(items.filter((item) => item.id !== id));
+  }
+
+  return { items: sortForDisplay(items), add, toggle, remove };
 }

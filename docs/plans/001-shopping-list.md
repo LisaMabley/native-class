@@ -35,7 +35,7 @@ The list survives a full restart of the app. Nothing else is in v1: no quantitie
   - Restart the app: it is still ticked, and still at the bottom.
   - Untick it: it slides back to the top.
   - Restart again: it is unticked, and still at the top.
-- [ ] 4. **Remove.** Each row has a remove button, a trash icon with an accessibility label of "Remove <item name>". Tapping it deletes the item and saves the list.
+- [x] 4. **Remove.** Each row has a remove button, a trash icon with an accessibility label of "Remove <item name>". Tapping it deletes the item and saves the list.
   Evidence: lint and typecheck pass. On the phone, remove an item, then restart the app: the item stays gone, and the other items are unchanged.
 - [ ] 5. **Small finishing touches.** An empty list shows a short message, such as "Your list is empty". The Add button and the keyboard's return key both add the item. An item whose name is blank or only spaces is not added. Names are trimmed. The text field stays above the keyboard. Long names wrap onto more lines.
   Evidence: lint and typecheck pass. On the phone: with no items, the empty message shows. Tapping Add with a blank field adds nothing. Pressing return adds the item and clears the field. With the keyboard open, the field is visible. Check on both iOS and Android if there is a phone of each kind.
