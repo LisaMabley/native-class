@@ -1,6 +1,6 @@
 # 004 Share the shopping list with the household
 
-Status: in progress
+Status: done
 
 ## Done when
 
@@ -58,7 +58,14 @@ Every public Convex function that reads or changes household data takes the hous
   - Wrong codes 1 to 5 said "No household has that code". The sixth said "Too many tries. Try again in 1 minute."
   - The first join found a bug. The old household was deleted while its key was still in use on the device, so the app created it again (code `7XC4ABQJ`, left behind in the dev deployment). The fix: the app only creates a missing household if it has not seen that household exist in this session. The retest passed.
   - `join` returns a status instead of throwing, because a throw would roll back the rate-limit tokens. The per-device limit is keyed by the household's document ID, so the secret key is not stored in the rate limiter's table.
-- [ ] 4. **Done check.** Run the "Done when" check on the iPhone and the Android emulator. Set `Status: done`.
+- [x] 4. **Done check.** Run the "Done when" check on the iPhone and the Android emulator. Set `Status: done`.
+  Passed on 2026-12-01 on an iPhone and the Android emulator, both in Expo Go.
+  - The iPhone opened on an empty list, without its old local items, and added Milk.
+  - The emulator joined the iPhone's code, HUAF 94RE, and showed Milk.
+  - Milk ticked on the emulator showed as ticked on the iPhone straight away, and Eggs added on the iPhone appeared on the emulator.
+  - The sixth wrong code on the emulator was refused.
+  - After a full restart of both, both showed Eggs and Milk (ticked), and the iPhone still showed HUAF 94RE. Convex showed the household with 2 members.
+  - The emulator's first household was deleted when it first joined another one (step 3). The household it left in this step, a test household from step 3, was kept, because test "devices" from the terminal still counted as its members.
 
 UI changes are checked with agent-device on the Android emulator in Expo Go, as `AGENTS.md` asks. The iPhone checks are for the user to do. Commit after each step whose checks pass.
 
