@@ -1,15 +1,20 @@
 import { useRef, useState } from 'react';
 
-import { isTopic, type IdeaResponse, type Topic } from './topics';
+import { isTopic, type IdeaResponse, type IdeaResult, type Topic } from './topics';
 
 type IdeaState =
   | { status: 'idle' }
   | { status: 'loading'; topic: Topic }
-  | { status: 'done'; topic: Topic; idea: string }
+  | ({ status: 'done'; topic: Topic } & IdeaResult)
   | { status: 'error'; topic: Topic };
 
+/** Keeps an optional URL from the reply only if it is https. */
+function httpsUrl(value: unknown): string | undefined {
+  return typeof value === 'string' && value.startsWith('https://') ? value : undefined;
+}
+
 /** Calls `/api/ideas`. The relative URL goes to the dev server in development and to the app.json `origin` in production. */
-async function fetchIdea(topic: Topic): Promise<string> {
+async function fetchIdea(topic: Topic): Promise<IdeaResult> {
   const response = await fetch('/api/ideas', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -23,7 +28,7 @@ async function fetchIdea(topic: Topic): Promise<string> {
   if (!data || !isTopic(data.topic) || typeof data.idea !== 'string' || data.idea.trim() === '') {
     throw new Error('ideas reply has the wrong shape');
   }
-  return data.idea.trim();
+  return { idea: data.idea.trim(), link: httpsUrl(data.link), image: httpsUrl(data.image) };
 }
 
 export function useIdea() {
@@ -36,12 +41,12 @@ export function useIdea() {
     const previous = state.status === 'done' && state.topic === topic ? state.idea : null;
     setState({ status: 'loading', topic });
     try {
-      let idea = await fetchIdea(topic);
-      // "Give me another one" must change the idea, so ask once more if the reply repeats it.
-      if (previous && idea.toLowerCase() === previous.toLowerCase()) {
-        idea = await fetchIdea(topic);
+      let result = await fetchIdea(topic);
+      // "New idea" must change the idea, so ask once more if the reply repeats it.
+      if (previous && result.idea.toLowerCase() === previous.toLowerCase()) {
+        result = await fetchIdea(topic);
       }
-      if (id === latest.current) setState({ status: 'done', topic, idea });
+      if (id === latest.current) setState({ status: 'done', topic, ...result });
     } catch (error) {
       console.warn('[ideas]', error);
       if (id === latest.current) setState({ status: 'error', topic });

@@ -27,8 +27,8 @@ export async function POST(request: Request) {
   const topic = (body as { topic: IdeaResponse['topic'] }).topic;
 
   try {
-    const idea = await ideaFor(topic);
-    return Response.json({ topic, idea } satisfies IdeaResponse);
+    const result = await ideaFor(topic);
+    return Response.json({ topic, ...result } satisfies IdeaResponse);
   } catch (error) {
     console.error(`[ideas] ${topic}:`, error instanceof IdeaError ? error.message : error);
     return Response.json({ error: 'Could not get an idea' }, { status: 502 });

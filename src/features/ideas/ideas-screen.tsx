@@ -1,3 +1,6 @@
+import { Image } from 'expo-image';
+import * as Linking from 'expo-linking';
+import { useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -20,6 +23,14 @@ export function IdeasScreen() {
   const { state, request } = useIdea();
   const activeTopic = state.status === 'idle' ? null : state.topic;
   const loading = state.status === 'loading';
+  // An image that fails to load is hidden; the idea still shows.
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const image = state.status === 'done' && state.image !== failedImage ? state.image : undefined;
+  const link = state.status === 'done' ? state.link : undefined;
+
+  function openLink() {
+    if (link) Linking.openURL(link).catch((error) => console.warn('[ideas] could not open link', error));
+  }
 
   return (
     <ThemedView style={styles.container}>
@@ -54,6 +65,16 @@ export function IdeasScreen() {
               style={styles.card}
               accessibilityLiveRegion="polite">
               {state.status === 'loading' && <ActivityIndicator color={theme.text} />}
+              {image && (
+                <Image
+                  source={image}
+                  style={styles.image}
+                  contentFit="cover"
+                  transition={200}
+                  accessibilityIgnoresInvertColors
+                  onError={() => setFailedImage(image)}
+                />
+              )}
               {state.status === 'done' && (
                 <ThemedText style={styles.idea} selectable>
                   {state.idea}
@@ -61,25 +82,40 @@ export function IdeasScreen() {
               )}
               {state.status === 'error' && (
                 <ThemedText themeColor="textSecondary" style={styles.centered}>
-                  Could not get an idea. Check your connection and try again.
+                  My mind is a blank. I could not make a thinking.
                 </ThemedText>
               )}
             </ThemedView>
           )}
 
           {(state.status === 'done' || state.status === 'error') && (
-            <Pressable
-              onPress={() => request(state.topic)}
-              accessibilityRole="button"
-              style={({ pressed }) => [
-                styles.againButton,
-                { backgroundColor: theme.text },
-                pressed && styles.dimmed,
-              ]}>
-              <ThemedText type="smallBold" themeColor="background">
-                {state.status === 'error' ? 'Try again' : 'Give me another one'}
-              </ThemedText>
-            </Pressable>
+            <ThemedView style={styles.actions}>
+              <Pressable
+                onPress={() => request(state.topic)}
+                accessibilityRole="button"
+                style={({ pressed }) => [
+                  styles.actionButton,
+                  { backgroundColor: theme.text },
+                  pressed && styles.dimmed,
+                ]}>
+                <ThemedText type="smallBold" themeColor="background">
+                  {state.status === 'error' ? 'Try again' : 'New idea'}
+                </ThemedText>
+              </Pressable>
+              {link && (
+                <Pressable
+                  onPress={openLink}
+                  accessibilityRole="link"
+                  accessibilityHint="Opens outside the app"
+                  style={({ pressed }) => [
+                    styles.actionButton,
+                    { backgroundColor: theme.backgroundSelected },
+                    pressed && styles.dimmed,
+                  ]}>
+                  <ThemedText type="smallBold">Learn more</ThemedText>
+                </Pressable>
+              )}
+            </ThemedView>
           )}
         </ScrollView>
       </SafeAreaView>
@@ -114,8 +150,14 @@ const styles = StyleSheet.create({
   card: {
     minHeight: 120,
     justifyContent: 'center',
+    gap: Spacing.three,
     padding: Spacing.four,
     borderRadius: Spacing.four,
+  },
+  image: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    borderRadius: Spacing.three,
   },
   idea: {
     fontSize: 22,
@@ -126,7 +168,12 @@ const styles = StyleSheet.create({
   centered: {
     textAlign: 'center',
   },
-  againButton: {
+  actions: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+  },
+  actionButton: {
+    flex: 1,
     alignItems: 'center',
     paddingVertical: Spacing.three,
     borderRadius: Spacing.three,

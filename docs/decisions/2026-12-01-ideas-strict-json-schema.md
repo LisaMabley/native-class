@@ -2,6 +2,7 @@
 
 Date: 2026-12-01
 Plan: [002 Idea jar](../plans/002-idea-jar.md)
+Replaced by: [Dinner and Family ideas must have a link](2026-12-01-ideas-require-a-link.md). The route now only makes browse calls, which cannot use structured outputs, so it reads JSON from plain text and checks it.
 
 ## Decision
 

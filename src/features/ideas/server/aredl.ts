@@ -8,7 +8,7 @@ const SKIP_TOP = 250;
 /** The list is about 0.9 MB, so keep it in memory for a while instead of reading it on every press. */
 const CACHE_MS = 60 * 60 * 1000;
 
-type Level = { name: string; position: number };
+type Level = { id: string; name: string; position: number };
 
 let cache: { levels: Level[]; at: number } | null = null;
 
@@ -33,16 +33,18 @@ async function loadLevels(): Promise<Level[]> {
 
   const levels: Level[] = [];
   for (const entry of data) {
-    const { name, position, status } = (entry ?? {}) as Record<string, unknown>;
+    const { id, name, position, status } = (entry ?? {}) as Record<string, unknown>;
     if (
       status === 'MainList' &&
+      typeof id === 'string' &&
+      /^[0-9a-f-]{36}$/i.test(id) &&
       typeof name === 'string' &&
       name.trim().length > 0 &&
       typeof position === 'number' &&
       Number.isInteger(position) &&
       position > SKIP_TOP
     ) {
-      levels.push({ name: name.trim(), position });
+      levels.push({ id, name: name.trim(), position });
     }
   }
   if (levels.length === 0) {
@@ -56,4 +58,43 @@ async function loadLevels(): Promise<Level[]> {
 export async function randomLevel(): Promise<Level> {
   const levels = await loadLevels();
   return levels[Math.floor(Math.random() * levels.length)];
+}
+
+/** Reads the 11-character video ID from the usual YouTube URL forms. */
+function youTubeId(value: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase().replace(/^(www|m)\./, '');
+  let id: string | null = null;
+  if (host === 'youtube.com') {
+    id = url.searchParams.get('v') ?? /^\/(?:shorts|embed|live)\/([^/]+)/.exec(url.pathname)?.[1] ?? null;
+  } else if (host === 'youtu.be') {
+    id = url.pathname.slice(1).split('/')[0];
+  }
+  return id && /^[\w-]{11}$/.test(id) ? id : null;
+}
+
+/** The level's verification video and its thumbnail, or null when AREDL has no visible YouTube video for it. */
+export async function levelVideo(levelId: string): Promise<{ link: string; image: string } | null> {
+  try {
+    const response = await fetch(`${LEVELS_URL}/${levelId}`, { signal: AbortSignal.timeout(8_000) });
+    if (!response.ok) return null;
+    const data = (await response.json()) as { verifications?: unknown } | null;
+    if (!Array.isArray(data?.verifications)) return null;
+    for (const verification of data.verifications) {
+      const { video_url, hide_video } = (verification ?? {}) as Record<string, unknown>;
+      if (hide_video === true || typeof video_url !== 'string') continue;
+      const id = youTubeId(video_url);
+      if (id) {
+        return { link: `https://www.youtube.com/watch?v=${id}`, image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` };
+      }
+    }
+  } catch {
+    // No video is fine: the level still comes back.
+  }
+  return null;
 }

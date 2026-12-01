@@ -5,7 +5,7 @@ Plan: [003 Idea jar: images and "Learn more"](../plans/003-idea-links-and-images
 
 ## Decision
 
-Dinner and Family ideas come from the same model (`LLM_MODEL`, gpt-oss-20b on Groq) with Groq's `browser_search` tool turned on, so that the AI can give a real link. If a browse call fails, the route falls back to the call without search from plan 002, with no link.
+Dinner and Family ideas come from the same model (`LLM_MODEL`, gpt-oss-20b on Groq) with Groq's `browser_search` tool turned on, so that the AI can give a real link. The first version fell back to the plan 002 call without search when a browse call failed. That fallback was removed by [Dinner and Family ideas must have a link](2026-12-01-ideas-require-a-link.md).
 
 ## Context
 
