@@ -41,6 +41,7 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- After a UI change, check it with agent-device on the Android emulator, in Expo Go. Do this without asking. If the emulator or Expo Go is not running, ask me instead of starting it.
 - When a step needs a check on the phone, stop and ask me to do it, and say exactly what to look for. Do not start a simulator or emulator unless I ask.
 - Do not start the dev server (`npx expo start`) unless I ask. I run it myself in my own terminal so I can scan the QR code.
 - Commit after each plan step whose checks pass.
