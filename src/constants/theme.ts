@@ -14,6 +14,10 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    /** Body of the liquid in the progress sphere. The brand blue from the splash screen. */
+    liquid: '#208AEF',
+    /** Lighter liquid: the back wave, the glow under the surface, and the bubbles. */
+    liquidLight: '#8CC8FF',
   },
   dark: {
     text: '#ffffff',
@@ -21,6 +25,8 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    liquid: '#2F95F5',
+    liquidLight: '#A6D4FF',
   },
 } as const;
 

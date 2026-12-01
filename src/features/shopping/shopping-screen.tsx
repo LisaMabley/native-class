@@ -8,6 +8,7 @@ import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+import { LiquidSphere } from './liquid-sphere';
 import { ShoppingRow } from './shopping-row';
 import { useShoppingList } from './use-shopping-list';
 
@@ -25,6 +26,8 @@ export function ShoppingScreen() {
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <ThemedText type="subtitle">Shopping</ThemedText>
+
+        <LiquidSphere ticked={items.filter((item) => item.done).length} total={items.length} />
 
         <ThemedView style={styles.addRow}>
           <TextInput
