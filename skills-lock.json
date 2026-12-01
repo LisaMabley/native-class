@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "skills": {
+    "agent-device": {
+      "source": "callstack/agent-device",
+      "commit": "59a640c08d4d5f062b883702baf3afb8877fd797",
+      "sourceType": "github",
+      "skillPath": "skills/agent-device/SKILL.md",
+      "computedHash": "ab488fd302d9857e22f0bbdbd549539c0ab130c8a5e57bc61289c58cd3fb2179"
+    },
+    "android-emulator": {
+      "source": "callstack/agent-device",
+      "commit": "59a640c08d4d5f062b883702baf3afb8877fd797",
+      "sourceType": "github",
+      "skillPath": "skills/android-emulator/SKILL.md",
+      "computedHash": "23b464aa7326d680e2fbf6c007f9067a8aef9c460541406cb7f1461a192ffbb0"
+    },
+    "dogfood": {
+      "source": "callstack/agent-device",
+      "commit": "59a640c08d4d5f062b883702baf3afb8877fd797",
+      "sourceType": "github",
+      "skillPath": "skills/dogfood/SKILL.md",
+      "computedHash": "6db40da0b5a6156f56770758df6dc95c651e001a1ced9b52e37fea6c9190c2c4"
+    },
+    "ios-simulator": {
+      "source": "callstack/agent-device",
+      "commit": "59a640c08d4d5f062b883702baf3afb8877fd797",
+      "sourceType": "github",
+      "skillPath": "skills/ios-simulator/SKILL.md",
+      "computedHash": "64dd5f9588b2281054d2e2792f891f471e131eb97384817c31209252b6376c49"
+    }
+  }
+}

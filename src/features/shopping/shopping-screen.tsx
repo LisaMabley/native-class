@@ -17,6 +17,8 @@ export function ShoppingScreen() {
   const theme = useTheme();
   const { items, completions, add, toggle, remove } = useShoppingList();
   const [draft, setDraft] = useState('');
+  const ticked = items.filter((item) => item.done).length;
+  const open = items.length - ticked;
 
   function submit() {
     add(draft);
@@ -26,10 +28,18 @@ export function ShoppingScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
-        <ThemedText type="subtitle">Shopping</ThemedText>
+        <ThemedView style={styles.header}>
+          <ThemedText type="subtitle">Shopping</ThemedText>
+          <ThemedText
+            themeColor="textSecondary"
+            accessibilityLabel={`${open} open ${open === 1 ? 'item' : 'items'}`}
+            style={styles.openCount}>
+            {open}
+          </ThemedText>
+        </ThemedView>
 
         <LiquidSphere
-          ticked={items.filter((item) => item.done).length}
+          ticked={ticked}
           total={items.length}
           completions={completions}
         />
@@ -87,6 +97,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingTop: Spacing.three,
     gap: Spacing.three,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: Spacing.two,
+  },
+  openCount: {
+    fontSize: 24,
+    lineHeight: 32,
+    fontVariant: ['tabular-nums'],
   },
   addRow: {
     flexDirection: 'row',
