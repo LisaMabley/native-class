@@ -2,6 +2,7 @@
 
 Date: 2026-12-01
 Plan: [001 Shopping list](../plans/001-shopping-list.md)
+Replaced by: [Keep the shopping list in Convex, and the household ID in AsyncStorage](2026-12-01-shared-list-in-convex.md).
 Partly replaced by: [Shopping list order: new items at the top, ticked items at the bottom](2026-12-01-shopping-list-order.md). The display order is now worked out from `done` and `createdAt`. The stored format is unchanged.
 
 ## Decision

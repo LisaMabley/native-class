@@ -2,6 +2,7 @@
 
 Date: 2026-12-01
 Plan: [001 Shopping list](../plans/001-shopping-list.md)
+Replaced by: [Keep the shopping list in Convex, and the household ID in AsyncStorage](2026-12-01-shared-list-in-convex.md).
 
 ## Decision
 
