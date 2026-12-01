@@ -1,6 +1,6 @@
 # 001 Shopping list
 
-Status: planned
+Status: in progress
 
 ## Done when
 
@@ -25,7 +25,7 @@ The list survives a full restart of the app. Nothing else is in v1: no quantitie
 
 ## Steps
 
-- [ ] 1. **Prove that storage persists in Expo Go.** Run `npx expo install expo-sqlite`. Add a shopping-list storage module in `src/features/shopping/` that loads and saves the whole list under one versioned key in `expo-sqlite/kv-store`. Replace the starter Home screen (`src/app/index.tsx`) with a bare Shopping screen that has a text field, an Add button, and the list of item names. At this step the screen can only add items.
+- [x] 1. **Prove that storage persists in Expo Go.** Run `npx expo install expo-sqlite`. Add a shopping-list storage module in `src/features/shopping/` that loads and saves the whole list under one versioned key in `expo-sqlite/kv-store`. Replace the starter Home screen (`src/app/index.tsx`) with a bare Shopping screen that has a text field, an Add button, and the list of item names. At this step the screen can only add items.
   Evidence: `npx expo lint` and `npx tsc --noEmit` pass. On a phone in Expo Go, add two items, swipe Expo Go away from the app switcher, and open the project again. Both items are still there, with the one added last at the top.
 - [ ] 2. **Make Shopping the app's only tab, and remove the starter.** In `src/components/app-tabs.tsx`, rename the first tab to "Shopping" with a fitting icon, and remove the Explore tab. Delete `src/app/explore.tsx` and the starter components that nothing uses any more, such as `hint-row`, `web-badge` and `ui/collapsible`. Keep the themed components, the theme tokens, and the splash overlay.
   Evidence: lint and typecheck pass. On the phone, the tab bar shows one tab, "Shopping", and the list from step 1 is still there.
