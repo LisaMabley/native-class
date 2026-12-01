@@ -1,6 +1,6 @@
 # 001 Shopping list
 
-Status: in progress
+Status: done
 
 ## Done when
 
@@ -40,7 +40,8 @@ The list survives a full restart of the app. Nothing else is in v1: no quantitie
 - [x] 5. **Small finishing touches.** An empty list shows a short message, such as "Your list is empty". The Add button and the keyboard's return key both add the item. An item whose name is blank or only spaces is not added. Names are trimmed. The text field stays above the keyboard. Long names wrap onto more lines.
   Evidence: lint and typecheck pass. On the phone: with no items, the empty message shows. Tapping Add with a blank field adds nothing. Pressing return adds the item and clears the field. With the keyboard open, the field is visible. Check on both iOS and Android if there is a phone of each kind.
   Checked on iPhone only; there is no Android phone to test on.
-- [ ] 6. **Done check.** Run the "Done when" check above on a phone, and on a second platform if there is one. Set `Status: done`.
+- [x] 6. **Done check.** Run the "Done when" check above on a phone, and on a second platform if there is one. Set `Status: done`.
+  Passed on iPhone on 2026-12-01. Not run on Android, as there is no Android phone to test on.
 
 Commit after each step whose checks pass, as `AGENTS.md` asks.
 
