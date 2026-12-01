@@ -9,6 +9,7 @@
  */
 
 import type * as households from "../households.js";
+import type * as ideas from "../ideas.js";
 import type * as items from "../items.js";
 import type * as rateLimits from "../rateLimits.js";
 
@@ -20,6 +21,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   households: typeof households;
+  ideas: typeof ideas;
   items: typeof items;
   rateLimits: typeof rateLimits;
 }>;

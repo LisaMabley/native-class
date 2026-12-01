@@ -75,3 +75,4 @@ Commit after each step whose checks pass.
 - [The ideas route accepts only a topic](../decisions/2026-12-01-ideas-route-topic-only.md)
 - [The model replies in a strict JSON schema](../decisions/2026-12-01-ideas-strict-json-schema.md)
 - [The app reaches API routes through the expo-router origin](../decisions/2026-12-01-api-origin-expo-router.md)
+- [Limit AI ideas per household and for the whole app, per day](../decisions/2026-12-01-ideas-daily-limits.md)

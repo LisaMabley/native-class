@@ -85,6 +85,11 @@ export function IdeasScreen() {
                   My mind is a blank. I could not make a thinking.
                 </ThemedText>
               )}
+              {state.status === 'limited' && (
+                <ThemedText themeColor="textSecondary" style={styles.centered}>
+                  That&apos;s all the ideas for today. Try again tomorrow!
+                </ThemedText>
+              )}
             </ThemedView>
           )}
 

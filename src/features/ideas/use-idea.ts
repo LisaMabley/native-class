@@ -1,12 +1,18 @@
 import { useRef, useState } from 'react';
 
+import { useHousehold } from '@/features/household/household-context';
+
 import { isTopic, type IdeaResponse, type IdeaResult, type Topic } from './topics';
 
 type IdeaState =
   | { status: 'idle' }
   | { status: 'loading'; topic: Topic }
   | ({ status: 'done'; topic: Topic } & IdeaResult)
-  | { status: 'error'; topic: Topic };
+  | { status: 'error'; topic: Topic }
+  | { status: 'limited'; topic: Topic };
+
+/** Thrown when the route answers 429: the household or the whole app is out of ideas for today. */
+class LimitReachedError extends Error {}
 
 /** Keeps an optional URL from the reply only if it is https. */
 function httpsUrl(value: unknown): string | undefined {
@@ -14,13 +20,16 @@ function httpsUrl(value: unknown): string | undefined {
 }
 
 /** Calls `/api/ideas`. The relative URL goes to the dev server in development and to the app.json `origin` in production. */
-async function fetchIdea(topic: Topic): Promise<IdeaResult> {
+async function fetchIdea(topic: Topic, householdKey: string): Promise<IdeaResult> {
   const response = await fetch('/api/ideas', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ topic }),
+    body: JSON.stringify({ topic, householdKey }),
     signal: AbortSignal.timeout(20_000),
   });
+  if (response.status === 429) {
+    throw new LimitReachedError('daily idea limit reached');
+  }
   if (!response.ok) {
     throw new Error(`ideas request failed with ${response.status}`);
   }
@@ -32,6 +41,7 @@ async function fetchIdea(topic: Topic): Promise<IdeaResult> {
 }
 
 export function useIdea() {
+  const { key } = useHousehold();
   const [state, setState] = useState<IdeaState>({ status: 'idle' });
   // Only the newest request may update the screen, so a slow reply cannot replace a newer one.
   const latest = useRef(0);
@@ -41,13 +51,17 @@ export function useIdea() {
     const previous = state.status === 'done' && state.topic === topic ? state.idea : null;
     setState({ status: 'loading', topic });
     try {
-      let result = await fetchIdea(topic);
+      let result = await fetchIdea(topic, key);
       // "New idea" must change the idea, so ask once more if the reply repeats it.
       if (previous && result.idea.toLowerCase() === previous.toLowerCase()) {
-        result = await fetchIdea(topic);
+        result = await fetchIdea(topic, key);
       }
       if (id === latest.current) setState({ status: 'done', topic, ...result });
     } catch (error) {
+      if (error instanceof LimitReachedError) {
+        if (id === latest.current) setState({ status: 'limited', topic });
+        return;
+      }
       console.warn('[ideas]', error);
       if (id === latest.current) setState({ status: 'error', topic });
     }
