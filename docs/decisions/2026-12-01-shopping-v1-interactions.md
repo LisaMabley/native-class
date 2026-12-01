@@ -2,6 +2,7 @@
 
 Date: 2026-12-01
 Plan: [001 Shopping list](../plans/001-shopping-list.md)
+Partly replaced by: [Shopping list order: new items at the top, ticked items at the bottom](2026-12-01-shopping-list-order.md). Ticked items now move to the bottom. The remove button part still stands.
 
 ## Decision
 
