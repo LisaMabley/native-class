@@ -29,7 +29,7 @@ The list survives a full restart of the app. Nothing else is in v1: no quantitie
   Evidence: `npx expo lint` and `npx tsc --noEmit` pass. On a phone in Expo Go, add two items, swipe Expo Go away from the app switcher, and open the project again. Both items are still there, with the one added last at the top.
 - [x] 2. **Make Shopping the app's only tab, and remove the starter.** In `src/components/app-tabs.tsx`, rename the first tab to "Shopping" with a fitting icon, and remove the Explore tab. Delete `src/app/explore.tsx` and the starter components that nothing uses any more, such as `hint-row`, `web-badge` and `ui/collapsible`. Keep the themed components, the theme tokens, and the splash overlay.
   Evidence: lint and typecheck pass. On the phone, the tab bar shows one tab, "Shopping", and the list from step 1 is still there.
-- [ ] 3. **Tick off.** Tapping a row toggles its done state. A done item shows a filled checkmark and struck-through, dimmed text, and moves below every unticked item. The display order is worked out from `done` and `createdAt`, as in the list order decision. The move is animated with Reanimated layout transitions. Every change is saved straight away.
+- [x] 3. **Tick off.** Tapping a row toggles its done state. A done item shows a filled checkmark and struck-through, dimmed text, and moves below every unticked item. The display order is worked out from `done` and `createdAt`, as in the list order decision. The move is animated with Reanimated layout transitions. Every change is saved straight away.
   Evidence: lint and typecheck pass. On the phone, with three items:
   - Tick the top item: it slides down to the bottom.
   - Restart the app: it is still ticked, and still at the bottom.

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, TextInput } from 'react-native';
+import { Pressable, StyleSheet, TextInput } from 'react-native';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -7,11 +8,12 @@ import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+import { ShoppingRow } from './shopping-row';
 import { useShoppingList } from './use-shopping-list';
 
 export function ShoppingScreen() {
   const theme = useTheme();
-  const { items, add } = useShoppingList();
+  const { items, add, toggle } = useShoppingList();
   const [draft, setDraft] = useState('');
 
   function submit() {
@@ -44,15 +46,12 @@ export function ShoppingScreen() {
           </Pressable>
         </ThemedView>
 
-        <FlatList
+        <Animated.FlatList
           data={items}
           keyExtractor={(item) => item.id}
+          itemLayoutAnimation={LinearTransition}
           contentContainerStyle={styles.listContent}
-          renderItem={({ item }) => (
-            <ThemedView type="backgroundElement" style={styles.row}>
-              <ThemedText>{item.name}</ThemedText>
-            </ThemedView>
-          )}
+          renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} />}
         />
       </SafeAreaView>
     </ThemedView>
@@ -91,10 +90,5 @@ const styles = StyleSheet.create({
   listContent: {
     gap: Spacing.two,
     paddingBottom: BottomTabInset + Spacing.three,
-  },
-  row: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.three,
-    borderRadius: Spacing.three,
   },
 });
