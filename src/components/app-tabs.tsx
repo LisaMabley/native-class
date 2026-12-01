@@ -16,6 +16,10 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Label>Shopping</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'cart', selected: 'cart.fill' }} md="shopping_cart" />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="ideas">
+        <NativeTabs.Trigger.Label>Ideas</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'lightbulb', selected: 'lightbulb.fill' }} md="lightbulb" />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
