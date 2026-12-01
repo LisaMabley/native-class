@@ -15,7 +15,7 @@ import { useShoppingList } from './use-shopping-list';
 
 export function ShoppingScreen() {
   const theme = useTheme();
-  const { items, completions, add, toggle, remove } = useShoppingList();
+  const { items, loaded, completions, add, toggle, remove } = useShoppingList();
   const [draft, setDraft] = useState('');
   const ticked = items.filter((item) => item.done).length;
   const open = items.length - ticked;
@@ -76,9 +76,12 @@ export function ShoppingScreen() {
           contentContainerStyle={styles.listContent}
           keyboardShouldPersistTaps="handled"
           ListEmptyComponent={
-            <ThemedText style={styles.empty} themeColor="textSecondary">
-              Your list is empty
-            </ThemedText>
+            // Nothing while the list loads from Convex, so it never claims to be empty when it is not.
+            loaded ? (
+              <ThemedText style={styles.empty} themeColor="textSecondary">
+                Your list is empty
+              </ThemedText>
+            ) : undefined
           }
           renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} onRemove={remove} />}
         />

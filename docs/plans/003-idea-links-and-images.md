@@ -24,11 +24,11 @@ This passes against the dev server, then against `https://maybelas.expo.app` aft
 
 ## Steps
 
-- [ ] 1. **Browse for Dinner.** The dinner request turns on `browser_search`, asks for `{dish, url}` as plain-text JSON, and sets `max_completion_tokens` to 500. The route checks that the JSON parses and the dish is short. It keeps the url only if it is https and matches one of that call's search results. It then fetches the page (4-second timeout, at most 500 KB, HTML only) for its `og:image` or `twitter:image`, which must be https. A link is required: if a reply has no matched link, or the call fails, the route tries once more and then returns a 502, and the app shows its error. The user decided this, because an idea is not useful without a way to learn more. The plan 002 call without search is removed.
+- [x] 1. **Browse for Dinner.** The dinner request turns on `browser_search`, asks for `{dish, url}` as plain-text JSON, and sets `max_completion_tokens` to 500. The route checks that the JSON parses and the dish is short. It keeps the url only if it is https and matches one of that call's search results. It then fetches the page (4-second timeout, at most 500 KB, HTML only) for its `og:image` or `twitter:image`, which must be https. A link is required: if a reply has no matched link, or the call fails, the route tries once more and then returns a 502, and the app shows its error. The user decided this, because an idea is not useful without a way to learn more. The plan 002 call without search is removed.
   Evidence: 10 curl requests. Count how many have a matched link, and how many have an image. Every link opens a real recipe.
-- [ ] 2. **Browse for Family.** The same flow, with `{text, url}`. The `url` is required here too.
+- [x] 2. **Browse for Family.** The same flow, with `{text, url}`. The `url` is required here too.
   Evidence: 10 curl requests, with the same counts. Links are about the idea.
-- [ ] 3. **GD video.** The route reads the picked level's details. It uses the first verification with `hide_video` false whose `video_url` has a YouTube video ID it can read. The link is the video, and the image is its thumbnail. If there is none, the route returns the level with neither.
+- [x] 3. **GD video.** The route reads the picked level's details. It uses the first verification with `hide_video` false whose `video_url` has a YouTube video ID it can read. The link is the video, and the image is its thumbnail. If there is none, the route returns the level with neither.
   Evidence: 10 curl requests return video links and thumbnails that load.
 - [ ] 4. **The app.** The reply gets optional `link` and `image` fields, so older app versions keep working. An `expo-image` picture appears above the text, and is hidden if it fails to load. The buttons are **New idea** and **Learn more**, and Learn more opens the link with `Linking.openURL`.
   Evidence: lint and typecheck pass. On the Android emulator in Expo Go, checked with agent-device, all three topics show their image, and Learn more opens a link. The Android bundle search from plan 002 still finds no key.
@@ -58,3 +58,9 @@ Commit after each step whose checks pass.
 - [Keep an AI link only if it matches the search results](../decisions/2026-12-01-ai-links-must-match-search-results.md)
 - [Open "Learn more" links with Linking.openURL](../decisions/2026-12-01-open-links-with-linking.md)
 - [Dinner and Family ideas must have a link](../decisions/2026-12-01-ideas-require-a-link.md)
+
+## Results
+
+- Step 1, dev server, 10 requests: 10 matched recipe links, 10 images, 1.9 to 3.6 seconds each.
+- Step 2, dev server, 10 requests: 10 matched links, 5 images (one is a logo), 2.1 to 4.4 seconds each.
+- Step 3, 10 requests: 10 YouTube links and 10 thumbnails. Three videos were checked with YouTube's oEmbed endpoint, and all three exist.
