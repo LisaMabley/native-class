@@ -1,6 +1,6 @@
 # 004 Share the shopping list with the household
 
-Status: planned
+Status: in progress
 
 ## Done when
 
@@ -35,15 +35,16 @@ Scope:
 
 ## Data model
 
-- `households`: `key` (the household ID, kept secret), `inviteCode`, `memberCount` (how many devices use it), `createdAt`. Indexes `by_key` and `by_inviteCode`.
+- `households`: `key` (the household ID, kept secret), `inviteCode`, `memberCount` (how many devices use it). Indexes `by_key` and `by_inviteCode`.
 - `items`: `householdId`, `name`, `done`, `createdAt`. Index `by_household`.
 
 Every public Convex function that reads or changes household data takes the household `key`. It looks the household up by `key` first, and does nothing more if the household does not exist. Item functions also check that the item belongs to that household.
 
 ## Steps
 
-- [ ] 1. **Prove that Convex, AsyncStorage and expo-crypto work in Expo Go, and create the household.** Run `npx expo install @react-native-async-storage/async-storage expo-crypto`. Add `ConvexProvider` to `src/app/_layout.tsx`. Add `convex/schema.ts` with the `households` table, and `convex/households.ts` with `create` (takes a key from the device, makes a unique invite code, and sets `memberCount` to 1) and `get` (takes the key, returns the invite code, or `null` when the household does not exist). Add `src/features/household/` with a storage module for the key and a `useHousehold` hook. On the first launch, the hook makes a key from 32 random bytes, creates the household, and saves the key. If `get` returns `null` for a saved key, it starts a new household the same way. The splash screen stays up until the key is known. Add this line to the Rules in `AGENTS.md`: "Never run `eas env:pull`: it replaces `.env.local` and removes the Convex settings."
+- [x] 1. **Prove that Convex, AsyncStorage and expo-crypto work in Expo Go, and create the household.** Run `npx expo install @react-native-async-storage/async-storage expo-crypto`. Add `ConvexProvider` to `src/app/_layout.tsx`. Add `convex/schema.ts` with the `households` table, and `convex/households.ts` with `create` (takes a key from the device, makes a unique invite code, and sets `memberCount` to 1) and `get` (takes the key, returns the invite code, or `null` when the household does not exist). Add `src/features/household/` with a storage module for the key and a `useHousehold` hook. On the first launch, the hook makes a key from 32 random bytes, saves it, and then creates the household. If `get` returns `null` for a saved key, it creates the household again with the same key, as an empty household. `create` does nothing for a key that is already in use. The splash screen stays up until the key is read from the phone, so it does not wait on the network. Add this line to the Rules in `AGENTS.md`: "Never run `eas env:pull`: it replaces `.env.local` and removes the Convex settings."
   Evidence: `npx convex dev` (in the user's terminal) shows no errors. Lint and typecheck pass. In the Convex dashboard, the `households` table has one row after the first launch on the emulator, and still one after a full restart.
+  Passed on the Android emulator on 2026-12-01, checked with `npx convex data households`: one row (64-character key, invite code, `memberCount` 1) after the first launch, and the same single row after a full restart. On the way, the Convex project moved to the user's own team (see the decision).
 - [ ] 2. **Move the shopping list to Convex.** Add the `items` table and `convex/items.ts` with `list`, `add`, `toggle` and `remove`, each taking the household key. Rewrite `use-shopping-list.ts` to use `useQuery` and the mutations, with optimistic updates. Keep `sortForDisplay` and the `completions` counter, which goes up on the tap that ticks off the last item. Show nothing in the list while it loads, not "Your list is empty". Delete `storage.ts`, uninstall `expo-sqlite`, and remove its plugin from `app.json`. The shared list starts empty: the old items are not imported.
   Evidence: lint and typecheck pass. On the emulator: add, tick and remove work, and survive a restart. In the dashboard, the items are in the `items` table. Ticking the last item still plays the confetti once.
 - [ ] 3. **Settings tab: invite code and Join.** Add `src/app/settings.tsx` (the screen lives in `src/features/household/`), and a Settings trigger with a gear icon in `app-tabs.tsx`. It shows the invite code, and has a code field and a Join button. Joining asks first: "Your current list will be replaced by the household's list." Add `convex.config.ts` with the rate limiter, and `households.join(code, key)`. It checks that the device's own household exists, then uses two limits: one per device (keyed by that device's household key, 5 tries per 10 minutes) and one for all devices together (100 tries per hour). Only then does it look up the code. It returns the joined household's key, which the device saves in place of its own. In the same mutation, it adds 1 to the joined household's `memberCount` and takes 1 from the old household's. When the old count reaches 0, it deletes the old household's items and then the household. Joining the household that the device is already in changes nothing. `households.create` gets a global limit too (for example 50 an hour), so that making new households to get fresh per-device tries does not help. Codes ignore case and spaces.
@@ -69,6 +70,7 @@ UI changes are checked with agent-device on the Android emulator in Expo Go, as 
 - Assumption: one dev deployment is fine for the family for now. Nothing in this plan deploys to Convex production.
 - Open: a household whose only device loses its key (a reinstall, or cleared data) stays in Convex, because nothing tells Convex that it is unused. Fine for one family. Remove it in the dashboard if needed.
 - Open: offline use.
+- Open: the EAS environments still hold the old `EXPO_PUBLIC_CONVEX_URL` (`cool-wildebeest-247`), set by Expo's Convex integration. Update it before the first EAS build.
 
 ## Decisions
 
@@ -78,4 +80,5 @@ UI changes are checked with agent-device on the Android emulator in Expo Go, as 
 - [Settings is a tab](../decisions/2026-12-01-settings-tab.md)
 - [The shared list starts empty](../decisions/2026-12-01-shared-list-starts-empty.md)
 - [No way to delete a household in the app](../decisions/2026-12-01-no-household-delete.md)
+- [Use a Convex project in the user's own team](../decisions/2026-12-01-convex-project-in-own-team.md)
 - [Delete a household when its last device leaves it](../decisions/2026-12-01-delete-household-when-last-device-leaves.md)

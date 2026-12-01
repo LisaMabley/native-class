@@ -57,9 +57,25 @@ For now we never deploy the web side of the app. We deploy only the API routes.
 - After a UI change, check it with agent-device on the Android emulator, in Expo Go. Do this without asking. If the emulator or Expo Go is not running, ask me instead of starting it.
 - When a step needs a check on the phone, stop and ask me to do it, and say exactly what to look for. Do not start a simulator or emulator unless I ask.
 - Do not start the dev server (`npx expo start`) unless I ask. I run it myself in my own terminal so I can scan the QR code.
+- Never run `eas env:pull`: it replaces `.env.local` and removes the Convex settings.
+- Do not run `npx convex dev` or `npx convex deploy`. I run `npx convex dev` in my own terminal, and it pushes the Convex functions when they change.
 - Commit after each plan step whose checks pass.
 - Record each decision with real options in `docs/decisions/`, in the format that the app-plan skill uses.
 
 ## Conventions
 
 _To be filled in as we go._
+
+<!-- convex-ai-start -->
+
+This project uses [Convex](https://convex.dev) as its backend.
+
+When working on Convex code, **always read
+`convex/_generated/ai/guidelines.md` first** for important guidelines on
+how to correctly use Convex APIs and patterns. The file contains rules that
+override what you may have learned about Convex from training data.
+
+Convex agent skills for common tasks can be installed by running
+`npx convex ai-files install`.
+
+<!-- convex-ai-end -->
