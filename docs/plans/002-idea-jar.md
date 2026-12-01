@@ -30,7 +30,7 @@ Scope: one new tab, Ideas, and one API route, `/api/ideas`. No history, no favou
 
 ## Steps
 
-- [ ] 1. **Prove the AI call for Dinner and Family.** Add `src/app/api/ideas+api.ts`, with the topic logic in `src/features/ideas/server/`.
+- [x] 1. **Prove the AI call for Dinner and Family.** Add `src/app/api/ideas+api.ts`, with the topic logic in `src/features/ideas/server/`.
   - It accepts only `POST {"topic": "dinner" | "family" | "gd"}`. Any other topic, an extra field or another method gets a 400 or a 405.
   - All prompt text lives on the server. The month comes from the server clock in `America/Chicago`.
   - It calls `LLM_BASE_URL/chat/completions` with fetch, using `LLM_MODEL` and a bearer `LLM_API_KEY`. The request sets a strict `json_schema`, `max_completion_tokens` of about 300, `reasoning_effort: "low"` and `include_reasoning: false`.
@@ -38,7 +38,7 @@ Scope: one new tab, Ideas, and one API route, `/api/ideas`. No history, no favou
   - It checks the reply: the JSON parses, the text is not empty and is at most 80 characters. Anything else is a 502.
 
   Evidence: against the running dev server, curl each AI topic 5 times. Every reply is short, and `finish_reason` is never `length`. A bad topic, an extra field and a GET are all rejected. Export an Android bundle and search it for the key value: there is no match.
-- [ ] 2. **GD level from AREDL.** For `gd`, the route reads the AREDL list, keeps `MainList` levels with a position above 250, and picks one at random. If AREDL fails, it returns a 502.
+- [x] 2. **GD level from AREDL.** For `gd`, the route reads the AREDL list, keeps `MainList` levels with a position above 250, and picks one at random. If AREDL fails, it returns a 502.
   Evidence: 10 curl requests all return positions above 250, the names match aredl.net, and the time each one takes is noted.
 - [ ] 3. **Ideas screen and tab.** Add `src/features/ideas/` (screen, request hook, API client) and `src/app/ideas.tsx`. Add the Ideas tab to `app-tabs.tsx` and `app-tabs.web.tsx`.
   - The screen has three buttons, an idea card, "Give me another one", a loading state, and an error with a retry button.
