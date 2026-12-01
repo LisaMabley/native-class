@@ -7,6 +7,8 @@ import { SPHERE_SIZE, sphereLabel } from './liquid-level';
 type Props = {
   ticked: number;
   total: number;
+  /** Unused on web; there are no bubbles to rush. */
+  completions: number;
 };
 
 /**

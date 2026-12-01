@@ -1,5 +1,5 @@
 import { Canvas, Circle, Shader, Skia } from '@shopify/react-native-skia';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import {
   Easing,
@@ -25,10 +25,12 @@ const BUBBLE_BOOST = 4;
 type Props = {
   ticked: number;
   total: number;
+  /** How many times the last item has been ticked off. Each new value rushes the bubbles. */
+  completions: number;
 };
 
 /** A sphere that fills with liquid as items are ticked off. No number on it: the label is for screen readers. */
-export function LiquidSphere({ ticked, total }: Props) {
+export function LiquidSphere({ ticked, total, completions }: Props) {
   const theme = useTheme();
   const effect = getLiquidEffect();
   const label = sphereLabel(ticked, total);
@@ -48,6 +50,7 @@ export function LiquidSphere({ ticked, total }: Props) {
       <LiquidCanvas
         ticked={ticked}
         total={total}
+        completions={completions}
         effect={effect}
         liquid={Array.from(Skia.Color(theme.liquid))}
         liquidLight={Array.from(Skia.Color(theme.liquidLight))}
@@ -64,7 +67,7 @@ type CanvasProps = Props & {
   glass: string;
 };
 
-function LiquidCanvas({ ticked, total, effect, liquid, liquidLight, glass }: CanvasProps) {
+function LiquidCanvas({ ticked, total, completions, effect, liquid, liquidLight, glass }: CanvasProps) {
   const reducedMotion = useReducedMotion();
   const target = fillLevel(ticked, total);
 
@@ -88,20 +91,17 @@ function LiquidCanvas({ ticked, total, effect, liquid, liquidLight, glass }: Can
     level.set(reducedMotion ? target : withSpring(target, LEVEL_SPRING));
   }, [level, target, reducedMotion]);
 
-  // When the last item gets ticked off, the bubbles rise faster for a moment.
-  const wasDone = useRef(total > 0 && ticked === total);
+  // When the last item gets ticked off, the bubbles rise faster for a moment,
+  // on the same tap that plays the confetti.
   useEffect(() => {
-    const done = total > 0 && ticked === total;
-    if (done && !wasDone.current) {
-      boost.set(
-        withSequence(
-          withTiming(1, { duration: 150, easing: EASE_OUT }),
-          withTiming(0, { duration: 1800, easing: EASE_OUT }),
-        ),
-      );
-    }
-    wasDone.current = done;
-  }, [ticked, total, boost]);
+    if (completions === 0) return;
+    boost.set(
+      withSequence(
+        withTiming(1, { duration: 150, easing: EASE_OUT }),
+        withTiming(0, { duration: 1800, easing: EASE_OUT }),
+      ),
+    );
+  }, [completions, boost]);
 
   const uniforms = useDerivedValue(() => ({
     uSize: [SIZE, SIZE],

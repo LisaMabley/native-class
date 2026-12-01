@@ -8,13 +8,14 @@ import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+import { Confetti } from './confetti';
 import { LiquidSphere } from './liquid-sphere';
 import { ShoppingRow } from './shopping-row';
 import { useShoppingList } from './use-shopping-list';
 
 export function ShoppingScreen() {
   const theme = useTheme();
-  const { items, add, toggle, remove } = useShoppingList();
+  const { items, completions, add, toggle, remove } = useShoppingList();
   const [draft, setDraft] = useState('');
 
   function submit() {
@@ -27,7 +28,11 @@ export function ShoppingScreen() {
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <ThemedText type="subtitle">Shopping</ThemedText>
 
-        <LiquidSphere ticked={items.filter((item) => item.done).length} total={items.length} />
+        <LiquidSphere
+          ticked={items.filter((item) => item.done).length}
+          total={items.length}
+          completions={completions}
+        />
 
         <ThemedView style={styles.addRow}>
           <TextInput
@@ -68,6 +73,7 @@ export function ShoppingScreen() {
           renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} onRemove={remove} />}
         />
       </SafeAreaView>
+      <Confetti completions={completions} />
     </ThemedView>
   );
 }

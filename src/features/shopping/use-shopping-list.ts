@@ -13,6 +13,9 @@ export function sortForDisplay(items: ShoppingItem[]): ShoppingItem[] {
 export function useShoppingList() {
   // Sync read before the first render, so the list never flashes empty.
   const [items, setItems] = useState<ShoppingItem[]>(loadItems);
+  // Counts the times a tap ticked off the last item. 0 at launch, so opening a
+  // finished list does not celebrate.
+  const [completions, setCompletions] = useState(0);
 
   function update(next: ShoppingItem[]) {
     setItems(next);
@@ -26,12 +29,17 @@ export function useShoppingList() {
   }
 
   function toggle(id: string) {
-    update(items.map((item) => (item.id === id ? { ...item, done: !item.done } : item)));
+    const next = items.map((item) => (item.id === id ? { ...item, done: !item.done } : item));
+    update(next);
+    const tickedOff = next.find((item) => item.id === id)?.done === true;
+    if (tickedOff && next.every((item) => item.done)) {
+      setCompletions((count) => count + 1);
+    }
   }
 
   function remove(id: string) {
     update(items.filter((item) => item.id !== id));
   }
 
-  return { items: sortForDisplay(items), add, toggle, remove };
+  return { items: sortForDisplay(items), completions, add, toggle, remove };
 }
