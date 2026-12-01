@@ -6,12 +6,12 @@ import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-import type { ShoppingItem } from './storage';
+import type { ShoppingItem } from './use-shopping-list';
 
 type Props = {
   item: ShoppingItem;
-  onToggle: (id: string) => void;
-  onRemove: (id: string) => void;
+  onToggle: (id: ShoppingItem['id']) => void;
+  onRemove: (id: ShoppingItem['id']) => void;
 };
 
 export function ShoppingRow({ item, onToggle, onRemove }: Props) {

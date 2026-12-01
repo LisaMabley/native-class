@@ -11,4 +11,11 @@ export default defineSchema({
   })
     .index('by_key', ['key'])
     .index('by_inviteCode', ['inviteCode']),
+
+  // Shopping list items. Each household has one list.
+  items: defineTable({
+    householdId: v.id('households'),
+    name: v.string(),
+    done: v.boolean(),
+  }).index('by_householdId', ['householdId']),
 });
