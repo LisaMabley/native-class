@@ -33,6 +33,7 @@ How to read that:
 - **Simple and clear comes first.** Plenty of space, a calm base, readable type, obvious tap targets. Someone in a shop aisle should never have to hunt for anything.
 - **The quirk is a hint, not a theme.** One distinctive gesture per direction, used with restraint and repeated consistently: for example a single hand-drawn curved line that runs through the layout, or one unexpected bright color used sparingly. Not mascots, not stickers everywhere, not a different joke on every screen.
 - **There is already one playful moment** to build on: the progress sphere on the Shopping screen, a glass ball that fills with moving liquid as items are ticked off, and a burst of confetti when the last item is ticked. The look should feel like it belongs with that.
+- **Animation and hover states are used with restraint** (see "Use animation and hover states with restraint" below).
 - Today the app is grayscale plus one blue (#208AEF, from the splash screen) used for the sphere's liquid and the confetti. You do not have to keep the blue. If you change it, the sphere and confetti take the new colors.
 
 ## Platforms and layouts
@@ -148,7 +149,10 @@ These are built and should stay. Your design sets their colors and their context
 - **List rows** slide into place when they are ticked, added or removed.
 - When the device asks for reduced motion, the waves stop and the confetti does not play. Your design must not rely on motion to make sense.
 
-Ideas for small moments of motion that suit your direction are welcome, but mark them as optional.
+### Use animation and hover states with restraint
+
+- **Animation**: the sphere and the confetti are the app's big moments. Keep everything else quiet: short, quick transitions that show what changed, never motion just for decoration. Nothing should make someone wait, bounce for attention, or loop on its own. If you suggest a new animation, keep it small, give it a clear reason, and mark it as optional.
+- **Hover states** (web only): a simple, subtle change, such as a slightly darker background or an underline, used the same way on every button, tab and row. No movement, growth, shadows or color shows on hover. Everything must work without hover, because phones and tablets have none.
 
 ## Practical limits
 
