@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { useSkiaWebModule } from '@/hooks/use-skia-web';
 import { useTheme } from '@/hooks/use-theme';
 
 import { SPHERE_SIZE, sphereLabel } from './liquid-level';
@@ -7,21 +8,25 @@ import { SPHERE_SIZE, sphereLabel } from './liquid-level';
 type Props = {
   ticked: number;
   total: number;
-  /** Unused on web; there are no bubbles to rush. */
   completions: number;
 };
 
+const loadCanvas = () => import('./liquid-sphere-canvas');
+
 /**
- * Web shows the plain circle. Skia on web needs CanvasKit loaded before the
- * first import, which this app does not set up yet.
+ * The same Skia sphere as on the phone, once CanvasKit has loaded. Until then
+ * (and in the server-rendered page) it shows the plain circle.
  */
-export function LiquidSphere({ ticked, total }: Props) {
+export function LiquidSphere(props: Props) {
   const theme = useTheme();
+  const canvas = useSkiaWebModule(loadCanvas);
+
+  if (canvas) return <canvas.LiquidSphere {...props} />;
 
   return (
     <View
       accessible
-      accessibilityLabel={sphereLabel(ticked, total)}
+      accessibilityLabel={sphereLabel(props.ticked, props.total)}
       style={[styles.sphere, { backgroundColor: theme.backgroundElement }]}
     />
   );

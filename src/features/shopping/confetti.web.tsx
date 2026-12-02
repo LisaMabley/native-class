@@ -1,11 +1,14 @@
+import { useSkiaWebModule } from '@/hooks/use-skia-web';
+
 type Props = {
   completions: number;
 };
 
-/**
- * No confetti on web: Skia there needs CanvasKit loaded first, which the app
- * does not set up yet. See docs/decisions/2026-12-01-progress-sphere-web-fallback.md.
- */
-export function Confetti(_props: Props) {
-  return null;
+const loadCanvas = () => import('./confetti-canvas');
+
+/** The same Skia confetti as on the phone, once CanvasKit has loaded. Nothing before that. */
+export function Confetti(props: Props) {
+  const canvas = useSkiaWebModule(loadCanvas);
+  if (!canvas) return null;
+  return <canvas.Confetti {...props} />;
 }
