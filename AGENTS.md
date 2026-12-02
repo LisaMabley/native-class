@@ -38,16 +38,14 @@ Docs: https://docs.expo.dev/eas/index.md
 
 ## Deploying
 
-Deploying means exporting only the API routes (the `+api.ts` files in `src/app/`) and uploading them to Expo Hosting. In production they run at https://maybelas.expo.app.
+Deploying means exporting the whole web app, the screens and the API routes (the `+api.ts` files in `src/app/`), and uploading it to Expo Hosting. In production it runs at https://maybelas.expo.app.
 
 ```bash
-npx expo export --platform web --api-only                  # export only the API routes
-npx eas-cli@latest deploy --prod --environment production  # upload them to Expo Hosting
+npx expo export --platform web                             # export the web app: screens and API routes
+npx eas-cli@latest deploy --prod --environment production  # upload it to Expo Hosting
 ```
 
 `--environment production` gives the API routes the environment variables from the `production` environment on EAS.
-
-For now we never deploy the web side of the app. We deploy only the API routes.
 
 ## Rules
 
