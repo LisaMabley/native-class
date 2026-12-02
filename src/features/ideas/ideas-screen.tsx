@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxScreenWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 import type { Topic } from './topics';
@@ -135,7 +135,11 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  // The limit goes on the scroll content, not the scroll view, so the scrollbar stays at the window edge.
   content: {
+    width: '100%',
+    maxWidth: MaxScreenWidth,
+    alignSelf: 'center',
     paddingHorizontal: Spacing.three,
     paddingTop: Spacing.three,
     paddingBottom: BottomTabInset + Spacing.three,
