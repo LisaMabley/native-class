@@ -44,3 +44,6 @@ example
 
 # screenshots and images captured while checking the app
 /docs/evidence
+
+# Skia web: copied from canvaskit-wasm by the postinstall script
+public/canvaskit.wasm

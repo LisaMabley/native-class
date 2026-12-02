@@ -1,6 +1,6 @@
 import { useMutation } from 'convex/react';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -16,6 +16,9 @@ function formatCode(code: string): string {
   return `${code.slice(0, 4)} ${code.slice(4)}`;
 }
 
+const JOIN_TITLE = 'Join this household?';
+const JOIN_MESSAGE = 'Your current list will be replaced by the household’s list.';
+
 function minutesFrom(milliseconds: number): string {
   const minutes = Math.max(1, Math.ceil(milliseconds / 60_000));
   return minutes === 1 ? '1 minute' : `${minutes} minutes`;
@@ -28,8 +31,11 @@ export function SettingsScreen() {
   const [code, setCode] = useState('');
   const [joining, setJoining] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  // Web only: Alert.alert with buttons does nothing there, so the card asks instead.
+  const [confirming, setConfirming] = useState(false);
 
   async function joinHousehold() {
+    setConfirming(false);
     setJoining(true);
     setMessage(null);
     try {
@@ -52,14 +58,15 @@ export function SettingsScreen() {
 
   function confirmJoin() {
     if (code.trim() === '' || joining) return;
-    Alert.alert(
-      'Join this household?',
-      'Your current list will be replaced by the household’s list.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Join', onPress: joinHousehold },
-      ],
-    );
+    if (Platform.OS === 'web') {
+      setMessage(null);
+      setConfirming(true);
+      return;
+    }
+    Alert.alert(JOIN_TITLE, JOIN_MESSAGE, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Join', onPress: joinHousehold },
+    ]);
   }
 
   return (
@@ -112,6 +119,32 @@ export function SettingsScreen() {
               <ThemedText type="smallBold">Join</ThemedText>
             </Pressable>
           </ThemedView>
+          {confirming ? (
+            <ThemedView style={styles.confirm} accessibilityLiveRegion="assertive">
+              <ThemedText type="smallBold">{JOIN_TITLE}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                {JOIN_MESSAGE}
+              </ThemedText>
+              <ThemedView style={styles.confirmButtons}>
+                <Pressable
+                  onPress={() => setConfirming(false)}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.confirmButton, pressed && styles.pressed]}>
+                  <ThemedText type="smallBold">Cancel</ThemedText>
+                </Pressable>
+                <Pressable
+                  onPress={joinHousehold}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [
+                    styles.confirmButton,
+                    { backgroundColor: theme.backgroundSelected },
+                    pressed && styles.pressed,
+                  ]}>
+                  <ThemedText type="smallBold">Join</ThemedText>
+                </Pressable>
+              </ThemedView>
+            </ThemedView>
+          ) : null}
           {message ? (
             <ThemedText type="small" accessibilityLiveRegion="polite">
               {message}
@@ -166,5 +199,20 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  confirm: {
+    padding: Spacing.three,
+    borderRadius: Spacing.three,
+    gap: Spacing.two,
+  },
+  confirmButtons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: Spacing.two,
+  },
+  confirmButton: {
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    borderRadius: Spacing.three,
   },
 });

@@ -1,6 +1,7 @@
 # Progress sphere on web: a plain circle for now
 
 Date: 2026-12-01
+Replaced by: [Skia on web: load CanvasKit, then import the Skia components](2026-12-01-skia-on-web-with-canvaskit.md).
 
 ## Decision
 
