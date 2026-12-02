@@ -69,3 +69,8 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+/**
+ * The widest a screen's column gets: the tab bar's width plus the screen's side padding,
+ * so on a wide window the content lines up with the edges of the tab bar.
+ */
+export const MaxScreenWidth = MaxContentWidth + Spacing.three * 2;
