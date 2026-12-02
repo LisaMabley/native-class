@@ -91,8 +91,7 @@ function LiquidCanvas({ ticked, total, completions, effect, liquid, liquidLight,
     level.set(reducedMotion ? target : withSpring(target, LEVEL_SPRING));
   }, [level, target, reducedMotion]);
 
-  // When the last item gets ticked off, the bubbles rise faster for a moment,
-  // on the same tap that plays the confetti.
+  // When the last item gets ticked off, the bubbles rise faster for a moment.
   useEffect(() => {
     if (completions === 0) return;
     boost.set(

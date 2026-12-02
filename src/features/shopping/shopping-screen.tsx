@@ -8,7 +8,6 @@ import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxScreenWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-import { Confetti } from './confetti';
 import { LiquidSphere } from './liquid-sphere';
 import { ShoppingRow } from './shopping-row';
 import { useShoppingList } from './use-shopping-list';
@@ -86,7 +85,6 @@ export function ShoppingScreen() {
           renderItem={({ item }) => <ShoppingRow item={item} onToggle={toggle} onRemove={remove} />}
         />
       </SafeAreaView>
-      <Confetti completions={completions} />
     </ThemedView>
   );
 }

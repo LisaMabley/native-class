@@ -32,9 +32,9 @@ How to read that:
 
 - **Simple and clear comes first.** Plenty of space, a calm base, readable type, obvious tap targets. Someone in a shop aisle should never have to hunt for anything.
 - **The quirk is a hint, not a theme.** One distinctive gesture per direction, used with restraint and repeated consistently: for example a single hand-drawn curved line that runs through the layout, or one unexpected bright color used sparingly. Not mascots, not stickers everywhere, not a different joke on every screen.
-- **There is already one playful moment** to build on: the progress sphere on the Shopping screen, a glass ball that fills with moving liquid as items are ticked off, and a burst of confetti when the last item is ticked. The look should feel like it belongs with that.
+- **There is already one playful moment** to build on: the progress sphere on the Shopping screen, a glass ball that fills with moving liquid as items are ticked off, with a rush of bubbles when the last item is ticked. The look should feel like it belongs with that.
 - **Animation and hover states are used with restraint** (see "Use animation and hover states with restraint" below).
-- Today the app is grayscale plus one blue (#208AEF, from the splash screen) used for the sphere's liquid and the confetti. You do not have to keep the blue. If you change it, the sphere and confetti take the new colors.
+- Today the app is grayscale plus one blue (#208AEF, from the splash screen) used for the sphere's liquid. You do not have to keep the blue. If you change it, the sphere takes the new colors.
 
 ## Platforms and layouts
 
@@ -78,13 +78,13 @@ The shared shopping list. The screen people use most.
 - Type an item and press Add or the return key. It appears at the top at once.
 - Tap a row (anywhere on the checkbox or name) to tick it off or untick it.
 - Tap the trash icon to remove the item. There is no undo or confirmation.
-- When you tick off the **last** item: confetti bursts from the sphere in the theme colors and falls over the whole screen, and the bubbles in the sphere rush for a moment. This happens only on that tap, not when the app opens with everything already ticked off.
+- When you tick off the **last** item: the bubbles in the sphere rush for a moment. This happens only on that tap, not when the app opens with everything already ticked off.
 
 **States to design:**
 
 - A list with items, some ticked (the main mockup).
 - Empty list: the sphere with a thin layer, and "Your list is empty" below the add row. This is also what a brand-new household sees.
-- Everything ticked off: the full sphere, with a frame of the confetti moment.
+- Everything ticked off: the full sphere.
 - A long list that scrolls under the tab bar.
 
 **Wide layout:** propose how the sphere, the add row and the list sit side by side or stacked on a big window. Rows should not stretch into very long lines.
@@ -145,13 +145,12 @@ Sharing the household. Used rarely, mostly once when a new phone joins.
 These are built and should stay. Your design sets their colors and their context:
 
 - **Progress sphere**: liquid with two waves and bubbles, in a main color and a lighter tint. The glass is the card background color.
-- **Confetti**: about 90 small paper pieces in three colors (the main color, its light tint and a gray), bursting from the sphere when the list is done.
 - **List rows** slide into place when they are ticked, added or removed.
-- When the device asks for reduced motion, the waves stop and the confetti does not play. Your design must not rely on motion to make sense.
+- When the device asks for reduced motion, the waves and bubbles stand still. Your design must not rely on motion to make sense.
 
 ### Use animation and hover states with restraint
 
-- **Animation**: the sphere and the confetti are the app's big moments. Keep everything else quiet: short, quick transitions that show what changed, never motion just for decoration. Nothing should make someone wait, bounce for attention, or loop on its own. If you suggest a new animation, keep it small, give it a clear reason, and mark it as optional.
+- **Animation**: the sphere is the app's one big moment. Keep everything else quiet: short, quick transitions that show what changed, never motion just for decoration. Nothing should make someone wait, bounce for attention, or loop on its own. If you suggest a new animation, keep it small, give it a clear reason, and mark it as optional.
 - **Hover states** (web only): a simple, subtle change, such as a slightly darker background or an underline, used the same way on every button, tab and row. No movement, growth, shadows or color shows on hover. Everything must work without hover, because phones and tablets have none.
 
 ## Practical limits
@@ -180,7 +179,7 @@ With each direction, include:
 - The palette: base colors, text colors, and the one accent or "fun" color, with hex values.
 - Type: the font or fonts, and the sizes for title, body and small text.
 - **Its quirky touch**: what it is, where it appears, and why it stays subtle. Each direction should take the whimsy a different way, for example one built on a single curved line, one on a pop of unexpected color, and one of your own choosing.
-- How the sphere and the confetti look in it.
+- How the sphere looks in it.
 
 Then stop and wait for the owner's choice before going further.
 
