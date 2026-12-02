@@ -55,6 +55,7 @@ For now we never deploy the web side of the app. We deploy only the API routes.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 - After a UI change, check it with agent-device on the Android emulator, in Expo Go. Do this without asking. If the emulator or Expo Go is not running, ask me instead of starting it.
+- The app runs on iOS, Android, and the web. After a change, also check the web version with `agent-device --platform web`, at the address my dev server prints (usually http://localhost:8081).
 - When a step needs a check on the phone, stop and ask me to do it, and say exactly what to look for. Do not start a simulator or emulator unless I ask.
 - Do not start the dev server (`npx expo start`) unless I ask. I run it myself in my own terminal so I can scan the QR code.
 - Never run `eas env:pull`: it replaces `.env.local` and removes the Convex settings.
